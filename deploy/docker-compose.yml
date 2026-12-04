@@ -1,0 +1,10 @@
+services:
+  todaymoyu-web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: todaymoyu-web:latest
+    container_name: todaymoyu-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped

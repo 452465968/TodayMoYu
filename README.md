@@ -1,6 +1,6 @@
 # 今天摸了吗
 
-> **当前版本：`v1.6.0`** · 语义化版本 SemVer · [更新记录](CHANGELOG.md) · [版本规则与发布流程](docs/VERSIONING.md) · [版本号校验工具](scripts/bump_version.py)
+> **当前版本：`v1.7.0`** · 语义化版本 SemVer · [更新记录](CHANGELOG.md) · [版本规则与发布流程](docs/VERSIONING.md) · [版本号校验工具](scripts/bump_version.py)
 
 一款 **Windows / macOS** 桌面软件：把「上班摸鱼」实时折算成钱。主界面只突出两项数据 —— **今日混底薪【工资】** 与 **已摸鱼时长**，两者都按真实系统时钟逐秒跳动；附带桌面小组件、系统托盘、设置页、开机自启与**自动更新**（检查 GitHub Releases 新版本，自动下载并引导替换）。
 
@@ -395,6 +395,15 @@ python3 web/server.py --open
 冷灰底 `#F5F5F7`、白色统一面板 + hairline 分隔（拒绝碎片化彩色卡片）、系统字体与负字距标题、
 数字等宽、pill 按钮、单一强调色；玻璃材质只用于导航与浮层，并支持降低动态效果 / 透明度 / 提高对比度。
 三套主题只切换强调色，原有自定义色相与壁纸自动配色功能不变。
+
+### 网页版（v1.7.0）
+
+- 目录：`webapp/`（静态站点）+ `deploy/`（nginx / Docker 配置）。
+  纯静态部署，无需后端、数据库或云服务；适配电脑 / 平板 / 手机。
+- 工资、工时、调休日期等个人数据只写入当前浏览器 `localStorage`，**不上传、不同步、不云端存储**；
+  页面 CSP 显式设置 `connect-src 'none'`，且没有 fetch / XHR / 外链资源。
+- 本地预览：`python3 webapp/serve.py`（默认 http://127.0.0.1:8000/）。
+  服务器部署与 HTTPS 配置见 [webapp/README.md](webapp/README.md)。
 
 ### Android 版（v1.6.0）
 
