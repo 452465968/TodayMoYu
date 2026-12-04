@@ -1,6 +1,6 @@
 # 今天摸了吗
 
-> **当前版本：`v1.5.0`** · 语义化版本 SemVer · [更新记录](CHANGELOG.md) · [版本规则与发布流程](docs/VERSIONING.md) · [版本号校验工具](scripts/bump_version.py)
+> **当前版本：`v1.6.0`** · 语义化版本 SemVer · [更新记录](CHANGELOG.md) · [版本规则与发布流程](docs/VERSIONING.md) · [版本号校验工具](scripts/bump_version.py)
 
 一款 **Windows / macOS** 桌面软件：把「上班摸鱼」实时折算成钱。主界面只突出两项数据 —— **今日混底薪【工资】** 与 **已摸鱼时长**，两者都按真实系统时钟逐秒跳动；附带桌面小组件、系统托盘、设置页、开机自启与**自动更新**（检查 GitHub Releases 新版本，自动下载并引导替换）。
 
@@ -388,6 +388,23 @@ python3 web/server.py --open
 - 缓存 10 分钟；换壁纸后点「重新匹配」立即生效；纯灰壁纸或读取失败时沿用原配色。
 
 ---
+
+### 视觉系统（v1.6.0）
+
+桌面主窗口 / 设置 / 小组件 / 网页预览 / Android 端统一采用 `apple-design-skill` 规范：
+冷灰底 `#F5F5F7`、白色统一面板 + hairline 分隔（拒绝碎片化彩色卡片）、系统字体与负字距标题、
+数字等宽、pill 按钮、单一强调色；玻璃材质只用于导航与浮层，并支持降低动态效果 / 透明度 / 提高对比度。
+三套主题只切换强调色，原有自定义色相与壁纸自动配色功能不变。
+
+### Android 版（v1.6.0）
+
+- APK：`今天摸了吗_Android版.apk`，位于项目同级目录，也已附在 GitHub Release v1.6.0。
+  Android 6.0（API 23）及以上可直接安装；使用 debug 签名，侧载前需允许「安装未知应用」。
+- 界面与折算算法同源：`android/app/src/main/assets/app/engine.js` 从 `web/preview.html` 抽取，
+  与桌面 `core.py` 逐函数对齐；原生层只提供 WebView 容器与存储兜底。
+- 自行构建：安装 Android SDK（platform 35 + build-tools 35.0.0）后执行
+  `python3 android/build_apk.py`，可用 `ANDROID_SDK_ROOT` 指定 SDK 路径。
+- 限制：法定节假日需先在桌面端同步；无桌面壁纸配色；商店发布需换自有签名密钥。
 
 ## 十二、版本与更新
 

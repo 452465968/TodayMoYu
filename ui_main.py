@@ -168,11 +168,16 @@ class MainWindow(QWidget):
         self.L.addWidget(self.lb_daykind)
         self._space(16)
 
-        # ---------------- 主数据 1：今日混底薪 ---------------- #
-        card1 = QFrame()
-        card1.setObjectName("Card")
+        # ---------------- 主数据：一个统一面板 + hairline 分隔（Apple: 拒绝碎片卡片） ---------------- #
+        panel = QFrame()
+        panel.setObjectName("UnifiedPanel")
+        pv = QVBoxLayout(panel)
+        pv.setContentsMargins(0, 0, 0, 0)
+        pv.setSpacing(0)
+
+        card1 = QWidget()
         self.c1 = QVBoxLayout(card1)
-        self.c1.setContentsMargins(16, 12, 16, 13)
+        self.c1.setContentsMargins(16, 12, 16, 10)
         self.c1.setSpacing(2)
         lab = QLabel("今日混底薪【工资】")
         lab.setObjectName("FieldLabel")
@@ -193,14 +198,18 @@ class MainWindow(QWidget):
         self.lb_speed.setObjectName("Hint")
         self.lb_speed.setWordWrap(True)
         self.c1.addWidget(self.lb_speed)
-        self.L.addWidget(card1)
-        self._space(10)
+        pv.addWidget(card1)
+
+        sep = QFrame()
+        sep.setObjectName("PanelSeparator")
+        sep.setFrameShape(QFrame.HLine)
+        sep.setFixedHeight(1)
+        pv.addWidget(sep)
 
         # ---------------- 主数据 2：已摸鱼时长 ---------------- #
-        card2 = QFrame()
-        card2.setObjectName("Card")
+        card2 = QWidget()
         self.c2 = QVBoxLayout(card2)
-        self.c2.setContentsMargins(16, 12, 16, 13)
+        self.c2.setContentsMargins(16, 10, 16, 12)
         self.c2.setSpacing(2)
         lab2 = QLabel("已摸鱼时长")
         lab2.setObjectName("FieldLabel")
@@ -220,7 +229,8 @@ class MainWindow(QWidget):
         self.pb.setTextVisible(False)
         self.pb.setFixedHeight(8)
         self.c2.addWidget(self.pb)
-        self.L.addWidget(card2)
+        pv.addWidget(card2)
+        self.L.addWidget(panel)
         self._space(14)
 
         # ---------------- 趣味文案 / 主按钮 ---------------- #
@@ -494,8 +504,22 @@ class MainWindow(QWidget):
             for item, base in self._spacers:
                 item.changeSize(0, max(2, px(base)),
                                 QSizePolicy.Minimum, QSizePolicy.Fixed)
+            self._apply_tracking()
         finally:
             self._applying = False
+
+    def _apply_tracking(self) -> None:
+        """Apple 字体细节：大数字/标题负字距（QSS 不支持 letter-spacing）。"""
+        from PySide6.QtGui import QFont
+        for name, factor in (("lb_money", 1.2), ("lb_duration", 1.1),
+                             ("lb_sign", 0.7), ("lb_status", 0.4)):
+            lb = getattr(self, name, None)
+            if lb is None:
+                continue
+            f = QFont(lb.font())
+            f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing,
+                               -round(factor * self._scale, 1))
+            lb.setFont(f)
 
     # ------------------------------------------------------------------ #
     def apply_theme(self, key: str | None = None) -> None:
@@ -503,6 +527,7 @@ class MainWindow(QWidget):
         pal = palette_for(self.app.cfg)
         self.bg.set_palette(pal)
         self.setStyleSheet(qss(pal, scale=self._scale))
+        self._apply_tracking()
         self.update()
 
     def clear_transient_button_state(self) -> None:

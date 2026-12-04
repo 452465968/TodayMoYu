@@ -4,7 +4,57 @@
 格式与递增规则见 [docs/VERSIONING.md](docs/VERSIONING.md)；版本真值在 `core.py` 的 `APP_VERSION`。
 每次更新必须写全：变更目的 / 新增内容 / 修复内容 / 调整内容 / 影响范围 / 已知问题。
 
-**当前版本：`v1.5.0`**
+**当前版本：`v1.6.0`**
+
+---
+
+## [1.6.0] - 2026-12-04
+
+**对应版本**：v1.6.0　**对应提交**：`[v1.6.0] design(ui): 按 apple-design-skill 统一桌面/Web/安卓视觉系统，新增可安装 Android APK`
+**对应标签**：`v1.6.0`
+
+### 变更目的
+用户要求基于 GitHub 上的 `naplesblue/apple-design-skill` 系统优化所有界面（现有页面、不同状态、适配尺寸），
+保持原有功能逻辑不变，同时构建可安装的 Android APK 并上传 GitHub。
+
+### 新增内容
+- **Android 版**（新目录 `android/`）：WebView 壳 + 移动端界面，复用从网页预览抽取的
+  `engine.js`（与桌面 `core.py` 逐函数对齐的同一套折算算法）。
+  支持今日实时金额/时长、暂停/继续、重置、设置（薪资/工时/午休/工作日/小数位/刷新间隔/趣味文案）、
+  关于页；大标题滚动折叠、玻璃 Tab Bar、底部弹层确认、safe-area 与 44px 触控区。
+- `android/build_apk.py`：无需 Gradle，直接用 Android SDK 的 aapt2/javac/d8/zipalign/apksigner
+  构建并签名 APK（debug 签名，Android 6.0+ / minSdk 23 / targetSdk 35）。
+- `tests/test_v160_design.py`：设计令牌、组件规范、减少动态效果与 APK 资产完整性回归。
+
+### 修复内容
+- 网页预览 JS 的刷新下限仍停留在 50ms → 与桌面端同步为 10ms；网页预览页脚版本号 v1.3.0 → v1.6.0。
+- 移动版渲染曾因读取引擎不存在的 `fished_hours` 属性中断，导致底部统计与按钮失效 →
+  改为由 `fished_seconds / full_seconds` 推导，并把事件绑定提前到首帧渲染之前。
+- 移动版默认落在网页调试用的模拟时钟 → 改为始终使用真实系统时钟。
+- 移动版设置页「工作日」标签被选项挤成竖排 → 限制标签最小宽度、chips 最大宽度。
+
+### 调整内容
+- **统一视觉语言**（桌面主窗口 / 设置 / 小组件 / 网页预览 / Android）：
+  冷灰底 `#F5F5F7`、白色统一面板 + `rgba(0,0,0,.07)` hairline 分隔（替代多张彩色渐变卡片）、
+  系统字体栈、标题负字距、数字等宽、语义灰 `#E8E8ED`、pill 按钮、18/22px 圆角、
+  两层阴影、单一强调色；玻璃材质仅用于导航/弹层/浮层；
+  加入按下即时反馈、弹簧曲线与原路返回动效，以及 `prefers-reduced-motion /
+  prefers-reduced-transparency / prefers-contrast` 三档降级。
+- 主题「极光柔光 / 蜜桃奶油 / 薄荷海盐」改为「极光蓝 / 暖阳橙 / 薄荷绿」：
+  中性骨架完全一致，只切换一个强调色；自定义色相/壁纸自动配色功能不变。
+- 向后兼容：无配置字段变更，旧 `config.json` 照常读取；功能逻辑与算法未改动。
+
+### 影响范围
+- 模块：`theme.py`、`ui_main.py`、`ui_settings.py`、`ui_widget.py`、`web/preview.html`、
+  `android/`（新增）、`tests/test_v160_design.py`（新增）。
+- 配置：无新增字段；仅视觉令牌与移动端 UI。
+- 平台与交付物：Windows 免安装 zip、macOS .app zip、Android APK（三端同版本）。
+- 用户需做的事：无；想用安卓版直接安装 APK 即可。
+
+### 已知问题
+- Android 版为 WebView 实现，法定节假日需先在桌面端同步（移动端不联网抓取国务院日历）。
+- 桌面小组件颜色自动匹配壁纸在 Android 版不适用（无桌面壁纸概念）。
+- Android APK 使用 debug 签名，适合侧载/自测；上架商店需替换为自有发布密钥。
 
 ---
 

@@ -43,6 +43,10 @@ credentials*
 build/
 dist/
 *.zip
+*.apk
+*.aab
+*.jks
+android/debug.keystore
 *.app
 resources/app.icns
 *.exe

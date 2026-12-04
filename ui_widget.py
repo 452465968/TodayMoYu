@@ -51,7 +51,7 @@ class DesktopWidget(QWidget):
         self.setAttribute(Qt.WA_TranslucentBackground, True)
         self.setMouseTracking(True)
 
-        self.bg = SoftGradient(self, self.cfg.theme, radius=16, glow=True)
+        self.bg = SoftGradient(self, self.cfg.theme, radius=18, glow=True)
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.addWidget(self.bg)
@@ -376,12 +376,12 @@ class DesktopWidget(QWidget):
         menu = QMenu(self)
         menu.setStyleSheet(f"""
             QMenu {{ background: #FFFFFF; color: {pal['text']};
-                     border: 1px solid rgba(120,132,170,0.25); border-radius: 10px;
+                     border: 1px solid rgba(0,0,0,0.07); border-radius: 18px;
                      padding: 6px; font-size: 12px; }}
-            QMenu::item {{ padding: 7px 18px; border-radius: 6px; }}
-            QMenu::item:selected {{ background: {pal['accent2_soft']};
-                                    color: {pal['accent2']}; }}
-            QMenu::separator {{ height: 1px; background: rgba(120,132,170,0.18); margin: 4px 8px; }}
+            QMenu::item {{ padding: 8px 18px; border-radius: 999px; }}
+            QMenu::item:selected {{ background: {pal['accent_soft']};
+                                    color: {pal['accent']}; }}
+            QMenu::separator {{ height: 1px; background: rgba(0,0,0,0.07); margin: 4px 8px; }}
         """)
 
         act_open = menu.addAction("打开「今天摸了吗」主窗口")
