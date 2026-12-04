@@ -82,7 +82,9 @@ def _pick_asset(assets: list[dict[str, Any]], platform: str) -> dict[str, Any] |
     want = "windows" if platform.startswith("win") else "macos"
     zips = [a for a in assets
             if str(a.get("name", "")).lower().endswith(".zip")
-            and str(a.get("browser_download_url", ""))]
+            and str(a.get("browser_download_url", ""))
+            # Web 专属部署包不是桌面安装包；网页版 Release 不应成为桌面更新候选
+            and "web" not in str(a.get("name", "")).lower()]
     for a in zips:
         name = str(a["name"]).lower()
         if want in name or ("mac" in name and want == "macos"):

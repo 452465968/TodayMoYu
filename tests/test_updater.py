@@ -83,6 +83,16 @@ def test_parse_release_single_zip_fallback():
     assert info.asset_name == "random-name.zip"
 
 
+def test_parse_release_ignores_web_only_asset():
+    """网页版部署包不能被桌面版误当作更新安装包。"""
+    payload = release_payload(assets=[
+        {"name": "TodayMoYu-Web-v1.7.0.zip", "size": 10,
+         "browser_download_url": "https://e/web.zip"}])
+    for platform in ("darwin", "win32", "linux"):
+        info = updater.parse_release(payload, platform)
+        assert info is not None and info.asset_name == ""
+
+
 def test_parse_release_without_asset_still_reports_version():
     info = updater.parse_release(release_payload(assets=[]), "darwin")
     assert info.version == "1.2.1"
